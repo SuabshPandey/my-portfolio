@@ -1,6 +1,6 @@
 import React, { Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Sphere, MeshDistortMaterial, Box, Text } from '@react-three/drei'
+import { OrbitControls, Sphere, MeshDistortMaterial, Box, Text, useCursor } from '@react-three/drei'
 import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
@@ -12,7 +12,9 @@ import './App.css'
 // Animated 3D Sphere Component
 function AnimatedSphere() {
   const meshRef = useRef()
-  
+  const [hovered, set] = useState()
+
+  useCursor(hovered, /*'pointer', 'auto', document.body*/)
   useFrame((state) => {
     if (meshRef.current) {
       meshRef.current.rotation.x = state.clock.elapsedTime * 0.2
@@ -21,14 +23,16 @@ function AnimatedSphere() {
   })
 
   return (
-    <Sphere ref={meshRef} args={[0.2, 10, 200]} scale={2}>
+    <Sphere ref={meshRef} args={[0.1, 5, 50]} scale={2}>
       <MeshDistortMaterial
-        color="#eef2f3"
+        blendDst={'normal'}
+        color="#5d30af"
         attach="material"
-        distort={0.3}
-        speed={1.5}
-        roughness={3}
+        distort={0.1}
+        speed={2.5}
+        roughness={1}
       />
+      <mesh onPointerOver={() => set(true)} onPointerOut={() => set(false)}></mesh> 
     </Sphere>
   )
 }
@@ -104,7 +108,7 @@ function Navigation() {
   }
 
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b">
+    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-lg z-50 border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <div className="text-2xl font-bold text-primary">Portfolio</div>
@@ -234,7 +238,7 @@ function AboutSection() {
               <Card>
                 <CardContent className="p-4">
                   <h4 className="font-semibold text-gray-900">Experience</h4>
-                  <p className="text-sm text-gray-600">2+ Years</p>
+                  <p className="text-sm text-gray-600">3+ Years</p>
                   <p className="text-sm text-gray-500">Web Development</p>
                 </CardContent>
               </Card>
@@ -252,7 +256,7 @@ function SkillsSection() {
     frontend: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript', 'jQuery', 'React JS', 'Next.js', 'Figma'],
     backend: ['Node.js', 'Express.js', 'Embedded JS (EJS)', 'Python'],
     database: ['MongoDB', 'Mongoose', 'MySQL', 'Sequelize', 'RESTful API'],
-    tools: ['Git/GitHub', 'REST API']
+    tools: ['Git/GitHub', 'REST API', 'JIRA']
   }
 
   return (
@@ -326,7 +330,7 @@ function ExperienceSection() {
   const experiences = [
     {
       company: "Citytech Global.",
-      position: "Full Stack Developer (Fellowship)",
+      position: "Software Engineer-1 (Angular)",
       duration: "2022 December - Present",
       location: "Kamaladi, Kathmandu",
       description: "Working as Angular Developer in Citytech Global. I am currently working on a project that involves developing a fintech based banking application using Angular, Java, and PosgreSql. I am responsible for implementing new features, fixing bugs, and improving the overall performance of the application."
@@ -468,7 +472,7 @@ function ContactSection() {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-primary" />
-                <span className="text-gray-700">+977 9800000000</span>
+                <span className="text-gray-700">+977 9808039867</span>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="h-5 w-5 text-primary" />
@@ -558,11 +562,12 @@ function ContactSection() {
 
 // Footer Component
 function Footer() {
+  const currentYear = new Date().getFullYear();
   return (
     <footer className="bg-gray-900 text-white py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p>&copy; Copyright 2025 Subash Pandey. All rights reserved.</p>
+          <p>&copy; Copyright {currentYear} Subash Pandey. All rights reserved.</p>
         </div>
       </div>
     </footer>
